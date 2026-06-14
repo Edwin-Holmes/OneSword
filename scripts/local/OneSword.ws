@@ -1,19 +1,9 @@
 function SDE_ShouldSteelDamageEverything(): bool {
-	var steelAll: bool = theGame.GetInGameConfigWrapper().GetVarValue('OneSword', 'SteelDamagesAll');
-	
-	if(steelAll) 
-		return true; 
-	else 
-		return false;
+	return theGame.GetInGameConfigWrapper().GetVarValue('OneSword', 'SteelDamagesAll');
 }
 
 function SDE_ShouldSilverDamageEverything(): bool {
-	var silverAll: bool = theGame.GetInGameConfigWrapper().GetVarValue('OneSword', 'SilverDamagesAll');
-	
-	if(silverAll) 
-		return true; 
-	else 
-		return false;
+	return theGame.GetInGameConfigWrapper().GetVarValue('OneSword', 'SilverDamagesAll');
 }
 
 @replaceMethod function DamageHitsEssence(damageName : name) : bool
@@ -53,21 +43,17 @@ function SDE_ShouldSilverDamageEverything(): bool {
 	}
 }
 
-@wrapMethod(CR4Player) function CanApplyOilOnItem(oilId : SItemUniqueId, usedOnItem : SItemUniqueId) : bool
-{
+@wrapMethod(CR4Player) function CanApplyOilOnItem(oilId : SItemUniqueId, usedOnItem : SItemUniqueId) : bool {
 	var isSteelOil : bool = inv.ItemHasTag(oilId, theGame.params.TAG_STEEL_OIL);
 	var isSilverOil : bool = inv.ItemHasTag(oilId, theGame.params.TAG_SILVER_OIL);
 	var isAnySwordOil : bool = isSteelOil || isSilverOil;
 
-	if ( isAnySwordOil )
-	{
-		if ( SDE_ShouldSteelDamageEverything() && inv.IsItemSteelSwordUsableByPlayer(usedOnItem) )
-		{
+	if ( isAnySwordOil ) {
+		if ( SDE_ShouldSteelDamageEverything() && inv.IsItemSteelSwordUsableByPlayer(usedOnItem) ) {
 			return true;
 		}
 
-		if ( SDE_ShouldSilverDamageEverything() && inv.IsItemSilverSwordUsableByPlayer(usedOnItem) )
-		{
+		if ( SDE_ShouldSilverDamageEverything() && inv.IsItemSilverSwordUsableByPlayer(usedOnItem) ) {
 			return true;
 		}
 	}
@@ -75,22 +61,15 @@ function SDE_ShouldSilverDamageEverything(): bool {
 	return wrappedMethod(oilId, usedOnItem);
 }
 
-@wrapMethod(W3GuiBaseInventoryComponent) function SetInventoryFlashObjectForItem( item : SItemUniqueId, out flashObject : CScriptedFlashObject) : void
-{
+@wrapMethod(W3GuiBaseInventoryComponent) function SetInventoryFlashObjectForItem( item : SItemUniqueId, out flashObject : CScriptedFlashObject) : void {
 	wrappedMethod(item, flashObject);
 
-	if ( _inv.ItemHasTag(item, 'SilverOil') || _inv.ItemHasTag(item, 'SteelOil') )
-	{
-		if ( SDE_ShouldSteelDamageEverything() )
-		{
+	if ( _inv.ItemHasTag(item, 'SilverOil') || _inv.ItemHasTag(item, 'SteelOil') ) {
+		if ( SDE_ShouldSteelDamageEverything() ) {
 			flashObject.SetMemberFlashBool( "isSteelOil", true );
 		}
-		if ( SDE_ShouldSilverDamageEverything() )
-		{
+		if ( SDE_ShouldSilverDamageEverything() ) {
 			flashObject.SetMemberFlashBool( "isSilverOil", true );
 		}
 	}
 }
-
-
-
