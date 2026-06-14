@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-16"?>
+<UserConfig>
+    <Group id="OneSword" displayName="Mods.OneSword">
+        <PresetsArray>
+            <Preset id="0" displayName="onesword_preset_default">
+                <Entry varId="SteelDamagesAll" value="false"/>
+                <Entry varId="SilverDamagesAll" value="false"/>
+            </Preset>
+        </PresetsArray>
+        <VisibleVars>
+            <Var id="ModVersion" displayName="" displayType="SLIDER;0;100;100" visibilityCondition="hideAlways"/>
+        
+            <Var id="SteelDamagesAll" displayName="Steel_Damages_All" displayType="TOGGLE"/>
+            <Var id="SilverDamagesAll" displayName="Silver_Damages_All" displayType="TOGGLE"/>
+        </VisibleVars>
+    </Group>
+</UserConfig>

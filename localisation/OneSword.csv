@@ -1,0 +1,13 @@
+;meta[language=en]
+; id      |key(hex)|key(str)| text
+;
+; comment lines use ; as first character
+; all comment lines (except the two line header) will be ignored
+;
+2115999001||panel_mods|Mods
+; Mod Menu
+2115999002||panel_mods_OneSword|One Sword
+2115999003||preset_mods_OneSword|One Sword Settings
+2115999004||preset_value_onesword_preset_default|Default
+2115999005||option_Steel_Damages_All|Steel Swords Damage All Enemies
+2115999006||option_Silver_Damages_All|Silver Sword Damages All Enemies
